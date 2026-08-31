@@ -51,10 +51,10 @@ temp/
 *.seed
 
 # Uploads / generated files
-uploads/
-*.jpg
-*.jpeg
-*.png
+# uploads/
+# *.jpg
+# *.jpeg
+# *.png
 
 # Python
 .venv/
