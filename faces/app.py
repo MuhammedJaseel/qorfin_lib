@@ -6,6 +6,11 @@ import os
 app = FastAPI()
 
 
+@app.get("/")
+async def root():
+    return {"service": "Face_Service", "version": "0.0.1"}
+
+
 @app.post("/compare")
 async def compare(
     image1: UploadFile = File(...),
