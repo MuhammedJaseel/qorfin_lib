@@ -2,8 +2,8 @@ import fs from 'fs';
 import FormData from 'form-data';
 import axios from 'axios';
 
-const image1Path = '/Users/jaseel/Desktop/qorfin_lib/test-faces/s1.JPG';
-const image2Path = '/Users/jaseel/Desktop/qorfin_lib/test-faces/j2.JPG';
+const image1Path = '/Users/jaseel/Desktop/qorfin_lib/test-faces/s1.jpg';
+const image2Path = '/Users/jaseel/Desktop/qorfin_lib/test-faces/j2.jpg';
 
 async function compareImages() {
   try {
