@@ -1,0 +1,35 @@
+import fs from 'fs';
+import FormData from 'form-data';
+import axios from 'axios';
+
+const image1Path = '/Users/jaseel/Desktop/qorfin_engin/s1.JPG';
+const image2Path = '/Users/jaseel/Desktop/qorfin_engin/j2.JPG';
+
+async function compareImages() {
+  try {
+    const form = new FormData();
+
+    form.append('image1', fs.createReadStream(image1Path));
+    form.append('image2', fs.createReadStream(image2Path));
+
+    const response = await axios.post(
+      'http://127.0.0.1:8001/compare',
+      form,
+      {
+        headers: form.getHeaders(),
+      },
+    );
+
+    console.log('Result:');
+    console.log(response.data);
+  } catch (error) {
+    if (error.response) {
+      console.error('Python API error:');
+      console.error(error.response.data);
+    } else {
+      console.error('Request error:', error.message);
+    }
+  }
+}
+
+compareImages();

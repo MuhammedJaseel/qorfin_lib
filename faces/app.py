@@ -1,0 +1,48 @@
+from fastapi import FastAPI, UploadFile, File
+from deepface import DeepFace
+import tempfile
+import os
+
+app = FastAPI()
+
+
+@app.post("/compare")
+async def compare(
+    image1: UploadFile = File(...),
+    image2: UploadFile = File(...)
+):
+    path1 = None
+    path2 = None
+
+    try:
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as f:
+            f.write(await image1.read())
+            path1 = f.name
+
+        with tempfile.NamedTemporaryFile(delete=False, suffix=".jpg") as f:
+            f.write(await image2.read())
+            path2 = f.name
+
+        result = DeepFace.verify(
+            img1_path=path1,
+            img2_path=path2,
+            model_name="ArcFace",
+            detector_backend="retinaface"
+        )
+
+        return {
+            "same_person": result["verified"],
+            "distance": result["distance"],
+            "threshold": result["threshold"]
+        }
+
+    finally:
+        if path1 and os.path.exists(path1):
+            os.remove(path1)
+
+        if path2 and os.path.exists(path2):
+            os.remove(path2)
+            
+            
+# ip install fastapi deepface python-multipart
+# uvicorn face:app --host 127.0.0.1 --port 8001
