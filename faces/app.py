@@ -44,5 +44,14 @@ async def compare(
             os.remove(path2)
             
             
-# ip install fastapi deepface python-multipart
-# uvicorn face:app --host 127.0.0.1 --port 8001
+# python3 -m venv .venv
+# source .venv/bin/activate
+            
+# pip install fastapi deepface python-multipart
+
+# uvicorn app:app --host 127.0.0.1 --port 2701
+
+# pm2 start .venv/bin/uvicorn \
+#   --name face-service \
+#   --interpreter none \
+#   -- app:app --host 127.0.0.1 --port 2701

@@ -13,7 +13,7 @@ async function compareImages() {
     form.append('image2', fs.createReadStream(image2Path));
 
     const response = await axios.post(
-      'http://127.0.0.1:8001/compare',
+      'http://46.202.162.86:2701/compare',
       form,
       {
         headers: form.getHeaders(),
